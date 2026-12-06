@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "carve-it-up",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": { "entry": "src/client/preview.html", "inline": true },
+      "game": { "entry": "src/client/game.html" },
+      "leaderboard": { "entry": "src/client/leaderboard.html" }
+    }
+  },
+  "server": { "dir": "dist/server", "entry": "index.cjs" },
+  "permissions": { "redis": true },
+  "scripts": { "build": "vite build", "dev": "vite build --watch" }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "carve-it-up-devvit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "node src/server/local.js",
+    "dev": "npm run build && npm start",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@devvit/web": "0.15.4",
+    "@hono/node-server": "2.1.6",
+    "hono": "4.13.17"
+  },
+  "devDependencies": {
+    "@devvit/start": "0.15.4",
+    "devvit": "^0.15.4",
+    "vite": "8.3.7"
+  }
+}

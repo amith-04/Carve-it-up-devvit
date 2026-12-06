@@ -1,0 +1,171 @@
+<main>
+ <div class="intro-demo" id="introDemo" aria-hidden="true">
+  <div class="intro-tile">
+   <canvas id="introShape" width="480" height="480"></canvas>
+   <div class="intro-ink"></div>
+   <div class="intro-eraser"></div>
+  </div>
+ </div>
+ <section class="screen" id="homeScreen" aria-labelledby="homeHeading">
+  <header class="card-header snow-background">
+   <p id="postDate" class="hint"></p>
+   <div class="header-actions">
+    <button type="button" class="sound-toggle art-button" data-sound-toggle aria-label="Sound" aria-pressed="true">
+     <img class="button-art" data-sound-state="on" src="art/sound-on-button.png" alt="" width="368" height="150">
+     <img class="button-art" data-sound-state="off" src="art/sound-off-button.png" alt="" width="368" height="150" hidden>
+     <span class="button-label">Sound On</span>
+    </button>
+   </div>
+  </header>
+  <div class="feed-stage">
+   <span class="snowflake" style="--x:8%;--delay:.1s" aria-hidden="true"></span>
+   <span class="snowflake" style="--x:27%;--delay:.45s" aria-hidden="true"></span>
+   <span class="snowflake" style="--x:72%;--delay:.7s" aria-hidden="true"></span>
+   <span class="snowflake" style="--x:94%;--delay:.2s" aria-hidden="true"></span>
+   <div class="feed-copy">
+    <h1 id="homeHeading" tabindex="-1">Carve it up!</h1>
+    <p>Carve the board, match the given shape!</p>
+   </div>
+   <div class="feed-specimens">
+    <div class="specimen">
+     <canvas id="postPreview" class="previewCanvas" width="480" height="480" role="img"></canvas>
+     <span id="postTarget"></span>
+    </div>
+    <div class="specimen">
+     <canvas id="postEraser" class="previewCanvas" width="110" height="110" aria-hidden="true"></canvas>
+     <span id="postTool"></span>
+    </div>
+   </div>
+   <div class="controls">
+    <button class="primary art-button" id="playBtn"><img class="button-art" src="art/play-challenge-button.png" alt="" width="480" height="150"><span class="button-label">Play Challenge</span></button>
+    <button class="art-button" id="postRanksBtn"><img class="button-art" src="art/leaderboard-button.png" alt="" width="480" height="150"><span class="button-label">Leaderboard</span></button>
+   </div>
+  </div>
+  <div class="post-meta snow-background">
+   <p>Your daily best <strong id="postBest">—</strong></p>
+   <div class="test-player" hidden>
+    <label for="playerSelect">Test player</label>
+    <select id="playerSelect"><option value="A">Player A</option><option value="B">Player B</option></select>
+   </div>
+   <p class="hint" id="storageHint" hidden></p>
+  </div>
+ </section>
+ <ol class="intro-captions" aria-label="How to play" role="list">
+  <li>Drag to erase</li>
+  <li>Check Accuracy anytime</li>
+  <li>Finish Run to save your best</li>
+ </ol>
+ <section class="screen" id="gameScreen" aria-labelledby="levelHeading" hidden>
+  <header class="game-heading snow-background">
+   <h1 id="levelHeading" tabindex="-1"></h1>
+   <div class="header-actions">
+    <button class="art-button post-button" id="leaveGameBtn" aria-label="Back to post"><img class="button-art" src="art/post-button.png" alt="" width="300" height="150"><span class="button-label">← Post</span></button>
+    <button type="button" class="sound-toggle art-button" data-sound-toggle aria-label="Sound" aria-pressed="true">
+     <img class="button-art" data-sound-state="on" src="art/sound-on-button.png" alt="" width="368" height="150">
+     <img class="button-art" data-sound-state="off" src="art/sound-off-button.png" alt="" width="368" height="150" hidden>
+     <span class="button-label">Sound On</span>
+    </button>
+   </div>
+  </header>
+  <div class="game-layout snow-background">
+   <div class="top">
+    <div class="panel"><canvas class="previewCanvas" id="targetPrev" width="480" height="480" role="img"></canvas><p class="label">Target</p></div>
+    <div class="panel">
+     <canvas class="previewCanvas" id="eraserPrev" width="480" height="480" aria-hidden="true"></canvas>
+     <div><p class="label">Your eraser</p><p class="hint" id="gameTool"></p></div>
+    </div>
+   </div>
+   <div class="board-slot">
+    <div class="boardWrap">
+     <div class="board-surface">
+      <canvas id="board" width="480" height="480" aria-label="Play board">Play board for the current silhouette.</canvas>
+      <canvas id="overlay" width="480" height="480" aria-hidden="true"></canvas>
+      <div id="strokeEffects" aria-hidden="true"></div>
+     </div>
+    </div>
+   </div>
+   <div class="score-row" role="status">
+    <div class="scoreBox"><span class="scoreLabel">Latest check</span><span id="latestScore">—</span></div>
+    <div class="scoreBox"><span class="scoreLabel">Best this run</span><span id="bestScore">—</span></div>
+   </div>
+   <div class="game-actions">
+    <button class="art-button" id="resetBtn"><img class="button-art" src="art/reset-button.png" alt="" width="300" height="150"><span class="button-label">Reset</span></button>
+    <button class="art-button" id="checkBtn"><img class="button-art" src="art/check-accuracy-button.png" alt="" width="480" height="150"><span class="button-label">Check Accuracy</span></button>
+    <button class="primary art-button" id="finishBtn"><img class="button-art" src="art/finish-run-button.png" alt="" width="480" height="150"><span class="button-label">Finish Run</span></button>
+   </div>
+  </div>
+  <p class="game-error" id="gameError" role="alert" hidden></p>
+ </section>
+ <section class="screen snow-background" id="resultsScreen" aria-labelledby="resultsHeading" hidden>
+  <header class="card-header">
+   <div><p class="eyebrow">Carve it up!</p><h1 id="resultsHeading" tabindex="-1">Run complete</h1></div>
+   <div class="header-actions">
+    <p id="rankSummary" class="tag"></p>
+    <button type="button" class="sound-toggle art-button" data-sound-toggle aria-label="Sound" aria-pressed="true">
+     <img class="button-art" data-sound-state="on" src="art/sound-on-button.png" alt="" width="368" height="150">
+     <img class="button-art" data-sound-state="off" src="art/sound-off-button.png" alt="" width="368" height="150" hidden>
+     <span class="button-label">Sound On</span>
+    </button>
+   </div>
+  </header>
+  <div class="summary-body">
+   <p id="resultLevel" class="hint"></p>
+   <div class="result-detail">
+    <div class="result-art">
+     <canvas id="resultPreview" width="480" height="480" role="img" aria-label="Silhouette from your best check this run"></canvas>
+    </div>
+    <div class="score-row">
+     <div class="scoreBox"><span class="scoreLabel">Best this run</span><span id="resultRunScore"></span></div>
+     <div class="scoreBox"><span class="scoreLabel">Your daily best</span><span id="resultPersonalBest"></span></div>
+    </div>
+   </div>
+   <div class="result-actions">
+    <button class="primary art-button" id="replayBtn"><img class="button-art" src="art/play-again-button.png" alt="" width="450" height="150"><span class="button-label">Play Again</span></button>
+    <button class="art-button" id="resultRanksBtn"><img class="button-art" src="art/leaderboard-button.png" alt="" width="480" height="150"><span class="button-label">Leaderboard</span></button>
+    <button class="art-button post-button" id="resultHomeBtn" aria-label="Back to post"><img class="button-art" src="art/post-button.png" alt="" width="300" height="150"><span class="button-label">← Post</span></button>
+   </div>
+   <p class="hint" id="resultHint"></p>
+  </div>
+ </section>
+ <section class="screen snow-background" id="ranksScreen" aria-labelledby="ranksHeading" hidden>
+  <header class="card-header">
+   <div><p class="eyebrow">Carve it up!</p><h1 id="ranksHeading" tabindex="-1">Daily leaderboard</h1></div>
+   <div class="header-actions">
+   <button class="art-button back-button" id="ranksBackBtn"><img class="button-art" src="art/back-button.png" alt="" width="300" height="150"><span class="button-label">Back</span></button>
+   <button type="button" class="sound-toggle art-button" data-sound-toggle aria-label="Sound" aria-pressed="true">
+    <img class="button-art" data-sound-state="on" src="art/sound-on-button.png" alt="" width="368" height="150">
+    <img class="button-art" data-sound-state="off" src="art/sound-off-button.png" alt="" width="368" height="150" hidden>
+    <span class="button-label">Sound On</span>
+   </button>
+   </div>
+  </header>
+  <div class="summary-body">
+   <div class="rank-sheet">
+    <div class="rank-puzzle">
+     <canvas id="rankPreview" width="96" height="96" aria-hidden="true"></canvas>
+     <div><h2 id="rankChallenge"></h2><time id="rankDate"></time></div>
+    </div>
+    <p id="rankEmpty">Finish a run to set the first score.</p>
+    <table id="rankTable" aria-label="Daily rankings" hidden>
+     <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Best</th></tr></thead>
+     <tbody id="rankRows"></tbody>
+    </table>
+   </div>
+   <p class="hint rank-footnote">Local playtest · One best score per player in this browser.</p>
+  </div>
+ </section>
+</main>
+<dialog class="record-dialog" id="recordDialog" aria-labelledby="recordHeading" aria-describedby="recordScores">
+ <div class="record-flurry" aria-hidden="true">
+  <span style="--x:8%;--drift:-9px"></span>
+  <span style="--x:16%;--drift:3px;--flake-color:#7a9384"></span>
+  <span style="--x:83%;--drift:-5px;--flake-color:#7a9384"></span>
+  <span style="--x:91%;--drift:10px"></span>
+ </div>
+ <h2 id="recordHeading">New daily best!</h2>
+ <p class="record-scores" id="recordScores">
+  <strong id="recordNew"></strong>
+  <span>Previous best <span id="recordPrevious"></span></span>
+ </p>
+ <form method="dialog"><button class="primary art-button" autofocus><img class="button-art" src="art/continue-button.png" alt="" width="450" height="150"><span class="button-label">Continue</span></button></form>
+</dialog>
